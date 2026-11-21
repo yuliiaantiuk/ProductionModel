@@ -119,8 +119,6 @@ public class Verification {
         }
         Path file = Path.of("results", "verification.csv");
         Files.writeString(file, csv.toString(), StandardCharsets.UTF_8);
-        System.out.println("   ΔW, ΔT — зміна відносно базового варіанта (рядок 1); N — обрана кількість місць у черзі;");
-        System.out.println("   спроб — скільки разів серію повторено зі збільшеним N через відмови. В усіх прогонах відмов 0.");
         System.out.println("   Таблицю записано у " + file.toAbsolutePath());
     }
 

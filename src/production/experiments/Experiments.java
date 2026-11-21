@@ -52,7 +52,10 @@ public class Experiments {
         // runsNumber(experimentBase().withTime(tMod, WARM_UP), Path.of("results", "runs_number.csv"));
 
         // Оцінки відгуків і вплив факторів
-        factorialExperiment(Path.of("results", "factorial_runs.csv"), Path.of("results", "factorial_summary.csv"));
+        // factorialExperiment(Path.of("results", "factorial_runs.csv"), Path.of("results", "factorial_summary.csv"));
+
+        // Повні результати імітації для запропонованих змін
+        proposalAnalysis(Path.of("results", "proposal.csv"));
     }
 
     static List<List<double[]>> tracedRuns(ModelConfig cfg, int runs) throws Exception {
@@ -79,7 +82,7 @@ public class Experiments {
 
     static double transientStudy(ModelConfig cfg, Path file) throws Exception {
         ModelConfig c = cfg.withTime(TRANSIENT_T_MAX, 0);
-        System.out.println("4.4 Перехідний період, конфігурація C = " + machinesOf(c));
+        System.out.println("Перехідний період, конфігурація C = " + machinesOf(c));
         List<List<double[]>> traces = tracedRuns(c, TRANSIENT_RUNS);
 
         StringBuilder csv = new StringBuilder("run;t;W;T;U1;U2;U3;U4;U5;completed;wait_sum;sys_sum\n");
@@ -124,7 +127,7 @@ public class Experiments {
     }
 
     static int runsNumber(ModelConfig cfg, Path file) throws Exception {
-        System.out.printf(Locale.US, "4.4 Кількість прогонів: C = %s, T_mod = %.0f год, T_w = %.0f год, %d пробних прогонів%n",
+        System.out.printf(Locale.US, "Кількість прогонів: C = %s, T_mod = %.0f год, T_w = %.0f год, %d пробних прогонів%n",
                 machinesOf(cfg), cfg.timeModeling(), cfg.warmUp(), PILOT_RUNS);
         QueueCapacityStudy.Series s = QueueCapacityStudy.runWithoutRefusals(cfg, PILOT_RUNS);
 
@@ -231,6 +234,57 @@ public class Experiments {
                     }
         System.out.println("   Значення прогонів записано у " + runsFile.toAbsolutePath());
         System.out.println("   Оцінки відгуків записано у " + summaryFile.toAbsolutePath());
+    }
+
+    static ModelConfig[] proposals() {
+        ModelConfig d = ModelConfig.defaults();
+        return new ModelConfig[]{
+                d.withMachines(1, 4).withMachines(2, 3).withMachines(4, 4).withMachines(5, 2),   // (4,3,4,4,2)
+                d.withMachines(1, 5).withMachines(2, 4).withMachines(4, 5).withMachines(5, 2)    // (5,4,4,5,2)
+        };
+    }
+
+    static void proposalAnalysis(Path file) throws Exception {
+        System.out.printf(Locale.US, "Запропоновані зміни: %d прогонів, T_mod = %.0f год, T_w = %.0f год%n",
+                EXPERIMENT_RUNS, EXPERIMENT_T_MOD, WARM_UP);
+        StringBuilder csv = new StringBuilder("config;").append(header()).append('\n');
+        for (ModelConfig p : proposals()) {
+            ModelConfig cfg = p.withTime(EXPERIMENT_T_MOD, WARM_UP);
+            QueueCapacityStudy.Series s = QueueCapacityStudy.runWithoutRefusals(cfg, EXPERIMENT_RUNS);
+            int run = 0;
+            double[] w = new double[6], lAvg = new double[6], u = new double[6];
+            int[] lMax = new int[6];
+            double wAll = 0, tAll = 0, nAvg = 0;
+            int nMax = 0;
+            double[] wk = new double[4], tk = new double[4];
+            for (SimulationResult r : s.results()) {
+                csv.append(machinesOf(cfg)).append(';').append(row(r, ++run)).append('\n');
+                wAll += r.avgWait / EXPERIMENT_RUNS;
+                tAll += r.avgTotalTime / EXPERIMENT_RUNS;
+                nAvg += r.avgInSystem / EXPERIMENT_RUNS;
+                nMax = Math.max(nMax, r.maxInSystem);
+                for (int m = 1; m <= 5; m++) {
+                    u[m] += r.utilization[m] / EXPERIMENT_RUNS;
+                    w[m] += r.avgWaitWs[m] / EXPERIMENT_RUNS;
+                    lAvg[m] += r.avgQueue[m] / EXPERIMENT_RUNS;
+                    lMax[m] = Math.max(lMax[m], r.maxQueue[m]);
+                }
+                for (int k = 1; k <= 3; k++) {
+                    wk[k] += r.avgWaitByType[k] / EXPERIMENT_RUNS;
+                    tk[k] += r.avgTotalTimeByType[k] / EXPERIMENT_RUNS;
+                }
+            }
+            System.out.printf(Locale.US, "%n  Конфігурація %s (N = %d, відмов немає)%n", machinesOf(cfg), s.queuePlaces());
+            System.out.printf(Locale.US, "    W = %.3f год, T = %.3f год, N̄ = %.2f, N_max = %d%n", wAll, tAll, nAvg, nMax);
+            System.out.println("    РМ    U_m     W^(m), год   L̄_m     L_max (з усіх прогонів)");
+            for (int m = 1; m <= 5; m++)
+                System.out.printf(Locale.US, "    %d    %.3f   %8.3f    %6.3f   %4d%n", m, u[m], w[m], lAvg[m], lMax[m]);
+            for (int k = 1; k <= 3; k++)
+                System.out.printf(Locale.US, "    Тип %d: W_k = %.3f год, T_k = %.3f год%n", k, wk[k], tk[k]);
+        }
+        Files.writeString(file, csv.toString(), StandardCharsets.UTF_8);
+        System.out.println();
+        System.out.println("   Значення прогонів записано у " + file.toAbsolutePath());
     }
 
     static String machinesCsv(ModelConfig cfg) {

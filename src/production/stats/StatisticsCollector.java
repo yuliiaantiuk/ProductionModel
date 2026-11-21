@@ -20,16 +20,16 @@ public class StatisticsCollector implements SimulationListener {
     private final double tMod;
     private NetIndex idx;
 
-    private final int[][] queue = new int[K + 1][M + 1];   // Q_k,m
-    private final int[] inSystem = new int[K + 1];         // S_k
+    private final int[][] queue = new int[K + 1][M + 1];
+    private final int[] inSystem = new int[K + 1];
 
-    private final double[][] queueTime = new double[K + 1][M + 1]; // Σ Q_k,m,i · Δt_i
-    private final double[] busyTime = new double[M + 1];           // Σ B_m,i · Δt_i
-    private final double[] inSystemTime = new double[K + 1];       // Σ S_k,i · Δt_i
-    private double inBufferTime = 0;                               // Σ (маркери в P_in) · Δt_i
+    private final double[][] queueTime = new double[K + 1][M + 1];
+    private final double[] busyTime = new double[M + 1];
+    private final double[] inSystemTime = new double[K + 1];
+    private double inBufferTime = 0;
 
-    private final long[][] started = new long[K + 1][M + 1];   // A_k,m — запуски T_st_k_m
-    private final long[] completed = new long[K + 1];          // D_k
+    private final long[][] started = new long[K + 1][M + 1];
+    private final long[] completed = new long[K + 1];
     private final long[] arrived = new long[K + 1];
 
     private final int[] maxQueue = new int[M + 1];
@@ -173,19 +173,19 @@ public class StatisticsCollector implements SimulationListener {
                 waitK += queueTime[k][m];
                 r.avgWaitTypeWs[k][m] = started[k][m] > 0 ? queueTime[k][m] / started[k][m] : Double.NaN;
             }
-            r.completed[k] = completed[k];                                         // (2.7)
+            r.completed[k] = completed[k];
             r.arrived[k] = arrived[k];
             r.throughput[k] = completed[k] / tObs;
-            r.avgWaitByType[k] = completed[k] > 0 ? waitK / completed[k] : Double.NaN;            // (2.8)
-            r.avgTotalTimeByType[k] = completed[k] > 0 ? inSystemTime[k] / completed[k] : Double.NaN; // (2.9)
+            r.avgWaitByType[k] = completed[k] > 0 ? waitK / completed[k] : Double.NaN;
+            r.avgTotalTimeByType[k] = completed[k] > 0 ? inSystemTime[k] / completed[k] : Double.NaN;
             totalDone += completed[k];
             totalWait += waitK;
             totalSys += inSystemTime[k];
         }
-        r.avgWait = totalDone > 0 ? totalWait / totalDone : Double.NaN;          // (2.1)
-        r.avgTotalTime = totalDone > 0 ? totalSys / totalDone : Double.NaN;      // (2.2)
-        r.avgInSystem = totalSys / tObs;                                         // (2.10)
-        r.maxInSystem = maxInSystem;                                             // (2.11)
+        r.avgWait = totalDone > 0 ? totalWait / totalDone : Double.NaN;
+        r.avgTotalTime = totalDone > 0 ? totalSys / totalDone : Double.NaN;
+        r.avgInSystem = totalSys / tObs;
+        r.maxInSystem = maxInSystem;
 
         for (int m = 1; m <= M; m++) {
             double lengthTime = 0;
@@ -194,10 +194,10 @@ public class StatisticsCollector implements SimulationListener {
                 lengthTime += queueTime[k][m];
                 starts += started[k][m];
             }
-            r.utilization[m] = busyTime[m] / (cfg.machines(m) * tObs);           // (2.3)
-            r.avgWaitWs[m] = starts > 0 ? lengthTime / starts : Double.NaN;      // (2.4)
-            r.avgQueue[m] = lengthTime / tObs;                                   // (2.5)
-            r.maxQueue[m] = maxQueue[m];                                         // (2.6)
+            r.utilization[m] = busyTime[m] / (cfg.machines(m) * tObs);
+            r.avgWaitWs[m] = starts > 0 ? lengthTime / starts : Double.NaN;
+            r.avgQueue[m] = lengthTime / tObs;
+            r.maxQueue[m] = maxQueue[m];
         }
         long totalRefusals = 0;
         for (int m = 1; m <= M; m++) { r.refusalsWs[m] = refusals[m]; totalRefusals += refusals[m]; }

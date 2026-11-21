@@ -5,33 +5,28 @@ import java.util.Locale;
 
 public class SimulationResult {
     public final ModelConfig cfg;
-    public double observationTime;        // T_obs = T_mod - T_w
+    public double observationTime;
 
-    // 2.3.1 Основні вихідні змінні
-    public double avgWait;                // W, (2.1)
-    public double avgTotalTime;           // T_sys, (2.2)
-    public double[] utilization = new double[6];       // U_m, (2.3)
+    public double avgWait;
+    public double avgTotalTime;
+    public double[] utilization = new double[6];
 
-    // 2.3.2 Характеристики РМ
-    public double[] avgWaitWs = new double[6];         // W^(m), (2.4)
-    public double[] avgQueue = new double[6];          // L̄_m, (2.5)
-    public int[] maxQueue = new int[6];                // L^max_m, (2.6)
+    public double[] avgWaitWs = new double[6];
+    public double[] avgQueue = new double[6];
+    public int[] maxQueue = new int[6];
 
-    // 2.3.3 За типами
-    public long[] completed = new long[4];             // D_k, (2.7)
-    public double[] avgWaitByType = new double[4];     // W_k, (2.8)
-    public double[] avgTotalTimeByType = new double[4];// T_k, (2.9)
+    public long[] completed = new long[4];
+    public double[] avgWaitByType = new double[4];
+    public double[] avgTotalTimeByType = new double[4];
 
-    // 2.3.4 Загальні
-    public double avgInSystem;            // N̄, (2.10)
-    public int maxInSystem;               // N^max, (2.11)
+    public double avgInSystem;
+    public int maxInSystem;
 
-    // Для верифікації
-    public double[][] avgWaitTypeWs = new double[4][6]; // W_k,m: очікування типу k на РМ m (перевірка FIFO)
-    public long[] arrived = new long[4];                // надійшло завдань типу k за T_obs
-    public double[] throughput = new double[4];         // D_k / T_obs
-    public double maxInBuffer;            // максимум маркерів у P_in (чи вистачає N)
-    public double avgInBuffer;            // середня сумарна кількість маркерів у P_in
+    public double[][] avgWaitTypeWs = new double[4][6];
+    public long[] arrived = new long[4];
+    public double[] throughput = new double[4];
+    public double maxInBuffer;
+    public double avgInBuffer;
     public long refusals;
     public long[] refusalsWs = new long[6];
 
@@ -66,38 +61,5 @@ public class SimulationResult {
         }
         sb.append(String.format(Locale.US, "  Контроль N: відмов = %d, максимум у P_in = %.0f%n", refusals, maxInBuffer));
         return sb.toString();
-    }
-
-    public static String csvHeader() {
-        StringBuilder sb = new StringBuilder("N;T_mod;T_w;C1;C2;C3;C4;C5;W;T_sys");
-        for (int m = 1; m <= 5; m++) sb.append(";U").append(m);
-        for (int m = 1; m <= 5; m++) sb.append(";W_ws").append(m);
-        for (int m = 1; m <= 5; m++) sb.append(";L_avg").append(m);
-        for (int m = 1; m <= 5; m++) sb.append(";L_max").append(m);
-        for (int k = 1; k <= 3; k++) sb.append(";D").append(k);
-        for (int k = 1; k <= 3; k++) sb.append(";W_type").append(k);
-        for (int k = 1; k <= 3; k++) sb.append(";T_type").append(k);
-        sb.append(";N_avg;N_max");
-        return sb.toString();
-    }
-
-    public String csvRow() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(cfg.queuePlaces()).append(';').append(num(cfg.timeModeling())).append(';').append(num(cfg.warmUp()));
-        for (int m = 1; m <= 5; m++) sb.append(';').append(cfg.machines(m));
-        sb.append(';').append(num(avgWait)).append(';').append(num(avgTotalTime));
-        for (int m = 1; m <= 5; m++) sb.append(';').append(num(utilization[m]));
-        for (int m = 1; m <= 5; m++) sb.append(';').append(num(avgWaitWs[m]));
-        for (int m = 1; m <= 5; m++) sb.append(';').append(num(avgQueue[m]));
-        for (int m = 1; m <= 5; m++) sb.append(';').append(maxQueue[m]);
-        for (int k = 1; k <= 3; k++) sb.append(';').append(completed[k]);
-        for (int k = 1; k <= 3; k++) sb.append(';').append(num(avgWaitByType[k]));
-        for (int k = 1; k <= 3; k++) sb.append(';').append(num(avgTotalTimeByType[k]));
-        sb.append(';').append(num(avgInSystem)).append(';').append(maxInSystem);
-        return sb.toString();
-    }
-
-    private static String num(double v) {
-        return String.format(Locale.US, "%.5f", v).replace('.', ',');
     }
 }
