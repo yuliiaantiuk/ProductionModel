@@ -1,0 +1,475 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="uml" name="UML-діаграма класів">
+    <mxGraphModel dx="3552" dy="3515" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2309" pageHeight="1950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c158" parent="1" style="shape=folder;fontStyle=1;spacingTop=0;tabWidth=142;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;fillColor=#FFF2CC;strokeColor=#666666;fontSize=12;" value="production.config" vertex="1">
+          <mxGeometry height="646" width="480" x="40" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c159" parent="1" style="shape=folder;fontStyle=1;spacingTop=0;tabWidth=120;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;fillColor=#DAE8FC;strokeColor=#666666;fontSize=12;" value="production.sim" vertex="1">
+          <mxGeometry height="639" width="791" x="540" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c160" parent="1" style="shape=folder;fontStyle=1;spacingTop=0;tabWidth=135;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;fillColor=#D5E8D4;strokeColor=#666666;fontSize=12;" value="production.stats" vertex="1">
+          <mxGeometry height="631" width="685" x="1401" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c161" parent="1" style="shape=folder;fontStyle=1;spacingTop=0;tabWidth=120;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;fillColor=#FFE6CC;strokeColor=#666666;fontSize=12;" value="production.net" vertex="1">
+          <mxGeometry height="466" width="1148" x="40" y="731" as="geometry" />
+        </mxCell>
+        <mxCell id="c162" parent="1" style="shape=folder;fontStyle=1;spacingTop=0;tabWidth=430;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;" value="ua.stetsenkoinna.petriobj (бібліотека PetriObjModelPaint)" vertex="1">
+          <mxGeometry height="464" width="640" x="1258" y="731" as="geometry" />
+        </mxCell>
+        <mxCell id="c163" parent="1" style="shape=folder;fontStyle=1;spacingTop=0;tabWidth=92;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;fillColor=#E1D5E7;strokeColor=#666666;fontSize=12;" value="production" vertex="1">
+          <mxGeometry height="159" width="420" x="40" y="1253" as="geometry" />
+        </mxCell>
+        <mxCell id="c164" parent="1" style="shape=folder;fontStyle=1;spacingTop=0;tabWidth=178;tabHeight=22;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=8;fillColor=#F8CECC;strokeColor=#666666;fontSize=12;" value="production.experiments" vertex="1">
+          <mxGeometry height="604" width="1580" x="530" y="1253" as="geometry" />
+        </mxCell>
+        <mxCell id="c165" edge="1" parent="1" source="StatisticsCollector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;endArrow=block;endFill=0;endSize=14;dashed=1;" target="SimulationListener" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c166" edge="1" parent="1" source="FactorySimulator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;endSize=10;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="SimulationListener" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c167" edge="1" parent="1" source="FactorySimulator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;" target="Event" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c168" edge="1" parent="1" source="FactorySimulator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;endSize=10;" target="ModelConfig" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c169" edge="1" parent="1" source="FactorySimulator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;endSize=10;" target="NetIndex" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c172" edge="1" parent="1" source="StatisticsCollector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;endSize=10;dashed=1;" target="SimulationResult" value="«create»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c174" edge="1" parent="1" source="FactoryNetBuilder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;endSize=10;dashed=1;" target="ModelConfig" value="«use»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c176" edge="1" parent="1" source="NetIndex" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;" target="TransitionInfo" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c177" edge="1" parent="1" source="TransitionInfo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;endSize=10;" target="TransitionRole" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c181" edge="1" parent="1" source="PetriNet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#555555;fontColor=#555555;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;" target="PetriP" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c182" edge="1" parent="1" source="PetriNet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#555555;fontColor=#555555;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;" target="PetriT" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c184" edge="1" parent="1" source="PetriNet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#555555;fontColor=#555555;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;" target="ArcOut" value="0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c187" edge="1" parent="1" source="Main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#7030A0;fontColor=#7030A0;endArrow=open;endFill=0;endSize=10;dashed=1;" target="FactoryNetBuilder" value="«use»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c190" edge="1" parent="1" source="QueueCapacityStudy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#B85450;fontColor=#B85450;endArrow=open;endFill=0;endSize=10;dashed=1;" target="Main" value="«use»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ModelConfig" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;ModelConfig&lt;/b&gt;" vertex="1">
+          <mxGeometry height="582" width="440" x="60" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" parent="ModelConfig" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;+ TYPES: int = 3&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ WORKSTATIONS: int = 5&lt;/u&gt;&lt;br&gt;- routes: int[][]&lt;br&gt;- typeProb: double[]&lt;br&gt;- meanInterval: double&lt;br&gt;- tau: double[][]&lt;br&gt;- machines: int[]&lt;br&gt;- queuePlaces: int&lt;br&gt;- timeModeling: double&lt;br&gt;- warmUp: double" vertex="1">
+          <mxGeometry height="158" width="440" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c102" parent="ModelConfig" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="440" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="c103" parent="ModelConfig" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="- ModelConfig(routes, typeProb, meanInterval,&lt;br&gt;      tau, machines, queuePlaces,&lt;br&gt;      timeModeling, warmUp)&lt;br&gt;&lt;u&gt;+ defaults(): ModelConfig&lt;/u&gt;&lt;br&gt;+ copy(): ModelConfig&lt;br&gt;+ withMachines(m: int, count: int): ModelConfig&lt;br&gt;+ withQueuePlaces(n: int): ModelConfig&lt;br&gt;+ withTime(timeModeling: double, warmUp: double): ModelConfig&lt;br&gt;+ withMeanInterval(meanInterval: double): ModelConfig&lt;br&gt;+ withServiceTimesScaled(factor: double): ModelConfig&lt;br&gt;+ withTypeProbabilities(p1: double, p2: double, p3: double): ModelConfig&lt;br&gt;+ withServiceTimesScaledAt(m: int, factor: double): ModelConfig&lt;br&gt;+ route(k: int): int[]&lt;br&gt;+ tau(k: int, step: int): double&lt;br&gt;+ tauAt(k: int, m: int): double&lt;br&gt;+ typeProb(k: int): double&lt;br&gt;+ machines(m: int): int&lt;br&gt;+ meanInterval(): double&lt;br&gt;+ queuePlaces(): int&lt;br&gt;+ timeModeling(): double&lt;br&gt;+ warmUp(): double&lt;br&gt;+ lambda(k: int): double&lt;br&gt;+ theoreticalLoad(m: int): double&lt;br&gt;+ validate(): void&lt;br&gt;+ toString(): String" vertex="1">
+          <mxGeometry height="390" width="440" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="FactorySimulator" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;FactorySimulator&lt;/b&gt;" vertex="1">
+          <mxGeometry height="575" width="367" x="560" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c104" parent="FactorySimulator" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="- cfg: ModelConfig&lt;br&gt;- idx: NetIndex&lt;br&gt;- places: PetriP[]&lt;br&gt;- transitions: PetriT[]&lt;br&gt;- consumers: int[][]&lt;br&gt;- events: PriorityQueue&amp;lt;Event&amp;gt;&lt;br&gt;- seq: long&lt;br&gt;- candidates: List&amp;lt;PetriT&amp;gt;&lt;br&gt;- isCandidate: boolean[]&lt;br&gt;- random: Random&lt;br&gt;- listener: SimulationListener&lt;br&gt;- protocol: PrintStream&lt;br&gt;- protocolUntil: double&lt;br&gt;- checkInvariants: boolean&lt;br&gt;- time: double&lt;br&gt;- firings: long" vertex="1">
+          <mxGeometry height="248" width="367" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c105" parent="FactorySimulator" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="367" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="c106" parent="FactorySimulator" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ FactorySimulator(cfg: ModelConfig, idx: NetIndex)&lt;br&gt;+ FactorySimulator(cfg: ModelConfig, idx: NetIndex,&lt;br&gt;      random: Random)&lt;br&gt;- buildConsumers(): int[][]&lt;br&gt;+ setListener(listener: SimulationListener): void&lt;br&gt;+ setProtocol(out: PrintStream, until: double): void&lt;br&gt;+ setCheckInvariants(check: boolean): void&lt;br&gt;+ getFirings(): long&lt;br&gt;+ run(): void&lt;br&gt;- outputPhase(): void&lt;br&gt;- inputPhase(): void&lt;br&gt;- collectEnabled(): List&amp;lt;PetriT&amp;gt;&lt;br&gt;- resolveConflict(enabled: List&amp;lt;PetriT&amp;gt;): PetriT&lt;br&gt;- fireInput(t: PetriT): void&lt;br&gt;- addCandidate(t: PetriT): void&lt;br&gt;- printInput(t: PetriT, exitTime: double): void&lt;br&gt;- printOutput(t: PetriT): void&lt;br&gt;- marks(placeNumbers: List&amp;lt;Integer&amp;gt;): String&lt;br&gt;- checkInvariants(): void" vertex="1">
+          <mxGeometry height="293" width="367" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="Event" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="«record»&lt;br&gt;&lt;b&gt;FactorySimulator.Event&lt;/b&gt;" vertex="1">
+          <mxGeometry height="93" width="169" x="977" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c107" parent="Event" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="- time: double&lt;br&gt;- seq: long&lt;br&gt;- transition: PetriT" vertex="1">
+          <mxGeometry height="53" width="169" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="SimulationListener" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="«interface»&lt;br&gt;&lt;b&gt;SimulationListener&lt;/b&gt;" vertex="1">
+          <mxGeometry height="131" width="334" x="977" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="c108" parent="SimulationListener" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="334" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c109" parent="SimulationListener" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ onStart(idx: NetIndex): void&lt;br&gt;+ onTimeAdvance(from: double, to: double): void&lt;br&gt;+ onInput(t: PetriT, time: double): void&lt;br&gt;+ onOutput(t: PetriT, time: double): void&lt;br&gt;+ onFinish(time: double): void" vertex="1">
+          <mxGeometry height="83" width="334" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--2" edge="1" parent="1" source="StatisticsCollector" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;strokeColor=#005700;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=10;fillColor=#008a00;" target="NetIndex">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1504.5" y="730" />
+              <mxPoint x="829.5" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="StatisticsCollector" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;StatisticsCollector&lt;/b&gt;" vertex="1">
+          <mxGeometry height="567" width="334" x="1421" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c110" parent="StatisticsCollector" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;- K: int = TYPES&lt;/u&gt;&lt;br&gt;&lt;u&gt;- M: int = WORKSTATIONS&lt;/u&gt;&lt;br&gt;- cfg: ModelConfig&lt;br&gt;- tWarm: double&lt;br&gt;- tMod: double&lt;br&gt;- idx: NetIndex&lt;br&gt;- queue: int[][]&lt;br&gt;- inSystem: int[]&lt;br&gt;- queueTime: double[][]&lt;br&gt;- busyTime: double[]&lt;br&gt;- inSystemTime: double[]&lt;br&gt;- inBufferTime: double&lt;br&gt;- started: long[][]&lt;br&gt;- completed: long[]&lt;br&gt;- arrived: long[]&lt;br&gt;- refusals: long[]&lt;br&gt;- maxQueue: int[]&lt;br&gt;- maxInSystem: int&lt;br&gt;- maxInBuffer: int&lt;br&gt;- traceStep: double&lt;br&gt;- nextTrace: double&lt;br&gt;- trace: List&amp;lt;double[]&amp;gt;" vertex="1">
+          <mxGeometry height="344" width="334" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c111" parent="StatisticsCollector" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="334" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="c112" parent="StatisticsCollector" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ StatisticsCollector(cfg: ModelConfig)&lt;br&gt;+ setTraceStep(step: double): void&lt;br&gt;+ onStart(idx: NetIndex): void&lt;br&gt;+ onOutput(t: PetriT, time: double): void&lt;br&gt;+ onInput(t: PetriT, time: double): void&lt;br&gt;+ onTimeAdvance(from: double, to: double): void&lt;br&gt;- countRefusal(m: int): void&lt;br&gt;- integrate(a: double, b: double): void&lt;br&gt;- recordTrace(time: double): void&lt;br&gt;+ getTrace(): List&amp;lt;double[]&amp;gt;&lt;br&gt;- nextWorkstation(k: int, m: int): int&lt;br&gt;+ getResult(): SimulationResult" vertex="1">
+          <mxGeometry height="189" width="334" y="378" as="geometry" />
+        </mxCell>
+        <mxCell id="SimulationResult" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;SimulationResult&lt;/b&gt;" vertex="1">
+          <mxGeometry height="427" width="261" x="1805" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c113" parent="SimulationResult" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ cfg: ModelConfig {readOnly}&lt;br&gt;+ observationTime: double&lt;br&gt;+ avgWait: double&lt;br&gt;+ avgTotalTime: double&lt;br&gt;+ utilization: double[]&lt;br&gt;+ avgWaitWs: double[]&lt;br&gt;+ avgQueue: double[]&lt;br&gt;+ maxQueue: int[]&lt;br&gt;+ completed: long[]&lt;br&gt;+ avgWaitByType: double[]&lt;br&gt;+ avgTotalTimeByType: double[]&lt;br&gt;+ avgInSystem: double&lt;br&gt;+ maxInSystem: int&lt;br&gt;+ avgWaitTypeWs: double[][]&lt;br&gt;+ arrived: long[]&lt;br&gt;+ throughput: double[]&lt;br&gt;+ maxInBuffer: double&lt;br&gt;+ avgInBuffer: double&lt;br&gt;+ refusals: long&lt;br&gt;+ refusalsWs: long[]" vertex="1">
+          <mxGeometry height="313" width="261" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c114" parent="SimulationResult" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="261" y="339" as="geometry" />
+        </mxCell>
+        <mxCell id="c115" parent="SimulationResult" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ SimulationResult(cfg: ModelConfig)&lt;br&gt;+ toTable(): String&lt;br&gt;&lt;u&gt;+ csvHeader(): String&lt;/u&gt;&lt;br&gt;+ csvRow(): String&lt;br&gt;&lt;u&gt;- num(v: double): String&lt;/u&gt;" vertex="1">
+          <mxGeometry height="80" width="261" y="347" as="geometry" />
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--10" edge="1" parent="1" source="FactoryNetBuilder" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;strokeColor=#000000;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=10;" target="c121">
+          <mxGeometry relative="1" x="-0.6779" as="geometry" />
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--11" connectable="0" parent="bQfQO_waE5Ex-HFAItp--10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;" value="«create»" vertex="1">
+          <mxGeometry relative="1" x="-0.7494" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FactoryNetBuilder" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;FactoryNetBuilder&lt;/b&gt;" vertex="1">
+          <mxGeometry height="290" width="459" x="60" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="c116" parent="FactoryNetBuilder" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="- places: ArrayList&amp;lt;PetriP&amp;gt;&lt;br&gt;- transitions: ArrayList&amp;lt;PetriT&amp;gt;&lt;br&gt;- arcsIn: ArrayList&amp;lt;ArcIn&amp;gt;&lt;br&gt;- arcsOut: ArrayList&amp;lt;ArcOut&amp;gt;&lt;br&gt;- names: Set&amp;lt;String&amp;gt;&lt;br&gt;- idx: NetIndex" vertex="1">
+          <mxGeometry height="98" width="459" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c117" parent="FactoryNetBuilder" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="459" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="c118" parent="FactoryNetBuilder" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="- FactoryNetBuilder()&lt;br&gt;&lt;u&gt;+ build(cfg: ModelConfig): NetIndex&lt;/u&gt;&lt;br&gt;- buildNet(cfg: ModelConfig): NetIndex&lt;br&gt;- buildFragment(cfg: ModelConfig, k: int, m: int, step: int,&lt;br&gt;      next: PetriP, last: boolean): void&lt;br&gt;- place(name: String, mark: int): PetriP&lt;br&gt;- trans(name: String, delay: double, info: TransitionInfo): PetriT&lt;br&gt;- arcIn(p: PetriP, t: PetriT): void&lt;br&gt;- arcOut(t: PetriT, p: PetriP): void&lt;br&gt;- checkUnique(name: String): void" vertex="1">
+          <mxGeometry height="158" width="459" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--5" edge="1" parent="1" source="NetIndex" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C73500;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=10;fillColor=#fa6800;" target="c128">
+          <mxGeometry relative="1" x="0.4524" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="1015" />
+              <mxPoint x="940" y="1230" />
+              <mxPoint x="1230" y="1230" />
+              <mxPoint x="1230" y="858.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--8" edge="1" parent="1" source="NetIndex" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C73500;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=10;fillColor=#fa6800;" target="c132">
+          <mxGeometry relative="1" x="-0.0006" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="855" />
+              <mxPoint x="940" y="740" />
+              <mxPoint x="1225.5" y="740" />
+              <mxPoint x="1225.5" y="760" />
+              <mxPoint x="1500" y="760" />
+              <mxPoint x="1500" y="812.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NetIndex" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;NetIndex&lt;/b&gt;" vertex="1">
+          <mxGeometry height="320" width="334" x="579" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="c119" parent="NetIndex" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ net: PetriNet&lt;br&gt;+ queuePlaces: int&lt;br&gt;+ p0: PetriP&lt;br&gt;+ pFork: PetriP&lt;br&gt;+ tGen: PetriT&lt;br&gt;+ tRoute: PetriT[]&lt;br&gt;+ pRes: PetriP[]&lt;br&gt;+ pFree: PetriP[][]&lt;br&gt;+ pIn: PetriP[][]&lt;br&gt;+ pQueue: PetriP[][][]&lt;br&gt;+ pBusy: PetriP[][]&lt;br&gt;+ pOut: PetriP[]&lt;br&gt;+ tIn: PetriT[][]&lt;br&gt;+ tMove: PetriT[][][]&lt;br&gt;+ tStart: PetriT[][]&lt;br&gt;+ tComplete: PetriT[][]&lt;br&gt;+ info: Map&amp;lt;Integer, TransitionInfo&amp;gt; {readOnly}" vertex="1">
+          <mxGeometry height="263" width="334" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c120" parent="NetIndex" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="334" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="c121" parent="NetIndex" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ info(t: PetriT): TransitionInfo" vertex="1">
+          <mxGeometry height="23" width="334" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="TransitionInfo" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="«record»&lt;br&gt;&lt;b&gt;TransitionInfo&lt;/b&gt;" vertex="1">
+          <mxGeometry height="214" width="195" x="973" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="c122" parent="TransitionInfo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="- role: TransitionRole&lt;br&gt;- type: int&lt;br&gt;- workstation: int&lt;br&gt;- place: int&lt;br&gt;- lastOperation: boolean" vertex="1">
+          <mxGeometry height="83" width="195" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c123" parent="TransitionInfo" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="195" y="123" as="geometry" />
+        </mxCell>
+        <mxCell id="c124" parent="TransitionInfo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ role(): TransitionRole&lt;br&gt;+ type(): int&lt;br&gt;+ workstation(): int&lt;br&gt;+ place(): int&lt;br&gt;+ lastOperation(): boolean" vertex="1">
+          <mxGeometry height="83" width="195" y="131" as="geometry" />
+        </mxCell>
+        <mxCell id="TransitionRole" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="«enumeration»&lt;br&gt;&lt;b&gt;TransitionRole&lt;/b&gt;" vertex="1">
+          <mxGeometry height="138" width="116" x="973" y="1039" as="geometry" />
+        </mxCell>
+        <mxCell id="c125" parent="TransitionRole" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="GENERATE&lt;br&gt;ROUTE&lt;br&gt;ENTER&lt;br&gt;MOVE&lt;br&gt;START&lt;br&gt;COMPLETE" vertex="1">
+          <mxGeometry height="98" width="116" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PetriNet" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;PetriNet&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="202" x="1278" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="c126" parent="PetriNet" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="" vertex="1">
+          <mxGeometry height="23" width="202" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c127" parent="PetriNet" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="202" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="c128" parent="PetriNet" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ getListP(): PetriP[]&lt;br&gt;+ getListT(): PetriT[]&lt;br&gt;+ validateStructure(): void" vertex="1">
+          <mxGeometry height="53" width="202" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="PetriP" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;PetriP&lt;/b&gt;" vertex="1">
+          <mxGeometry height="125" width="202" x="1278" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="c129" parent="PetriP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="" vertex="1">
+          <mxGeometry height="23" width="202" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c130" parent="PetriP" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="202" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="c131" parent="PetriP" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ getMark(): int&lt;br&gt;+ getMean(): double&lt;br&gt;+ getName(): String&lt;br&gt;&lt;u&gt;+ initNext(): void&lt;/u&gt;" vertex="1">
+          <mxGeometry height="68" width="202" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="PetriT" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;PetriT&lt;/b&gt;" vertex="1">
+          <mxGeometry height="215" width="340" x="1538" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="c132" parent="PetriT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="" vertex="1">
+          <mxGeometry height="23" width="340" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c133" parent="PetriT" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="340" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="c134" parent="PetriT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="+ condition(places: PetriP[]): boolean&lt;br&gt;+ actIn(places: PetriP[], time: double): void&lt;br&gt;+ actOut(places: PetriP[], time: double): void&lt;br&gt;+ minEvent(): void&lt;br&gt;+ getTimeOut(): List&amp;lt;Double&amp;gt;&lt;br&gt;+ getBuffer(): int&lt;br&gt;+ getPriority(): int&lt;br&gt;+ getProbability(): double&lt;br&gt;+ setDistribution(d: String, mean: double): void&lt;br&gt;&lt;u&gt;+ initNext(): void&lt;/u&gt;" vertex="1">
+          <mxGeometry height="158" width="340" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="ArcIn" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;ArcIn&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="202" x="1278" y="1095" as="geometry" />
+        </mxCell>
+        <mxCell id="c135" parent="ArcIn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="" vertex="1">
+          <mxGeometry height="23" width="202" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c136" parent="ArcIn" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="202" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="c137" parent="ArcIn" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;+ initNext(): void&lt;/u&gt;" vertex="1">
+          <mxGeometry height="23" width="202" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="ArcOut" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;ArcOut&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="202" x="1518" y="1095" as="geometry" />
+        </mxCell>
+        <mxCell id="c138" parent="ArcOut" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="" vertex="1">
+          <mxGeometry height="23" width="202" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c139" parent="ArcOut" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="202" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="c140" parent="ArcOut" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;+ initNext(): void&lt;/u&gt;" vertex="1">
+          <mxGeometry height="23" width="202" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="Main" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;Main&lt;/b&gt;" vertex="1">
+          <mxGeometry height="95" width="380" x="60" y="1297" as="geometry" />
+        </mxCell>
+        <mxCell id="c147" parent="Main" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="" vertex="1">
+          <mxGeometry height="23" width="380" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c148" parent="Main" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="380" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="c149" parent="Main" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;+ runOnce(cfg: ModelConfig): SimulationResult&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ main(args: String[]): void&lt;/u&gt;" vertex="1">
+          <mxGeometry height="38" width="380" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="QueueCapacityStudy" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;QueueCapacityStudy&lt;/b&gt;" vertex="1">
+          <mxGeometry height="164" width="410" x="550" y="1297" as="geometry" />
+        </mxCell>
+        <mxCell id="c150" parent="QueueCapacityStudy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;~ PILOT_RUNS: int = 10&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ PILOT_N: int = 10&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ MARGIN: double = 1.2&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ STEP: double = 1.25&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ MIN_N: int = 5&lt;/u&gt;" vertex="1">
+          <mxGeometry height="80" width="410" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c151" parent="QueueCapacityStudy" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="410" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c152" parent="QueueCapacityStudy" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;+ chooseQueuePlaces(cfg: ModelConfig): int&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ runWithoutRefusals(cfg: ModelConfig, runs: int): Series&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ main(args: String[]): void&lt;/u&gt;" vertex="1">
+          <mxGeometry height="50" width="410" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--21" edge="1" parent="1" source="Verification" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;strokeColor=#B85450;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#B85450;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=10;" target="c156">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--22" connectable="0" parent="bQfQO_waE5Ex-HFAItp--21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=10;fontColor=#B85450;labelBackgroundColor=#FFFFFF;" value="«create»" vertex="1">
+          <mxGeometry relative="1" x="-0.084" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Verification" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;Verification&lt;/b&gt;" vertex="1">
+          <mxGeometry height="211" width="340" x="1000" y="1297" as="geometry" />
+        </mxCell>
+        <mxCell id="c153" parent="Verification" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;~ REPS: int = 20&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ T_MOD: double = 1000&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ PILOT_N: int = 10&lt;/u&gt;" vertex="1">
+          <mxGeometry height="50" width="340" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c154" parent="Verification" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="340" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c155" parent="Verification" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;+ main(args: String[]): void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ protocol(): void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ rows(): Row[]&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ verificationTable(): void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ mean(x: double[]): double&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ std(x: double[], mean: double): double&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ shorten(s: String, len: int): String&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ n(v: double): String&lt;/u&gt;" vertex="1">
+          <mxGeometry height="127" width="340" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Row" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="«record»&lt;br&gt;&lt;b&gt;Verification.Row&lt;/b&gt;" vertex="1">
+          <mxGeometry height="105" width="200" x="1380" y="1297" as="geometry" />
+        </mxCell>
+        <mxCell id="c156" parent="Row" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="- variable: String&lt;br&gt;- value: String&lt;br&gt;- expected: String&lt;br&gt;- cfg: ModelConfig" vertex="1">
+          <mxGeometry height="65" width="200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Experiments" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="&lt;b&gt;Experiments&lt;/b&gt;" vertex="1">
+          <mxGeometry height="536" width="470" x="1620" y="1297" as="geometry" />
+        </mxCell>
+        <mxCell id="c157" parent="Experiments" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;~ BASE_RUNS: int = 5&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ BASE_T_MOD: double[] = {1000, 10000, 20000}&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ TRANSIENT_RUNS: int = 6&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ TRANSIENT_T_MAX: double = 50000&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ TRACE_STEP: double = 500&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ EPS_TIME: double = 0.1&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ EPS_U: double = 0.02&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ T_ROUND: double = 5000&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ WARM_UP: double = 1000&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ PILOT_RUNS: int = 20&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ RUNS_EPS_TIME: double = 0.05&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ RUNS_EPS_U: double = 0.005&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ EXPERIMENT_RUNS: int = 13&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ EXPERIMENT_T_MOD: double = 30000&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ LEVELS_C1: int[] = {4, 5}&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ LEVELS_C2: int[] = {3, 4}&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ LEVELS_C4: int[] = {4, 5}&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ LEVELS_C5: int[] = {1, 2}&lt;/u&gt;" vertex="1">
+          <mxGeometry height="282" width="470" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="GRT-Ufj0dYCIFEUc2QWN-1" edge="1" parent="1" source="c128" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#555555;fontColor=#555555;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="c135" value="">
+          <mxGeometry relative="1" x="-0.8497" as="geometry">
+            <Array as="points">
+              <mxPoint x="1500" y="858.5" />
+              <mxPoint x="1500" y="1132.5" />
+            </Array>
+            <mxPoint x="1370" y="890" as="sourcePoint" />
+            <mxPoint x="1370" y="945" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="GRT-Ufj0dYCIFEUc2QWN-2" edge="1" parent="1" source="PetriNet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#555555;fontColor=#555555;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endFill=0;endSize=10;entryX=0.25;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="ArcOut" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1500" y="857.5" />
+              <mxPoint x="1500" y="1040" />
+              <mxPoint x="1568.5" y="1040" />
+            </Array>
+            <mxPoint x="1370" y="920" as="sourcePoint" />
+            <mxPoint x="1370" y="975" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--1" edge="1" parent="1" source="c112" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#005700;fontColor=#000000;endArrow=open;endFill=0;endSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;fillColor=#008a00;" target="ModelConfig" value="">
+          <mxGeometry relative="1" x="0.0008" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="533.5" />
+              <mxPoint x="1360" y="700" />
+              <mxPoint x="379.5" y="700" />
+            </Array>
+            <mxPoint x="584" y="375" as="sourcePoint" />
+            <mxPoint x="510" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--4" edge="1" parent="1" source="c160" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=67.5;exitDy=22;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=71;entryDy=22;entryPerimeter=0;strokeColor=#005700;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=10;fillColor=#008a00;" target="c158">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1811" />
+              <mxPoint x="344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--7" edge="1" parent="1" source="c121" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#C73500;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#000000;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=10;fillColor=#fa6800;" target="c131">
+          <mxGeometry relative="1" x="0.4444" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="1083.5" />
+              <mxPoint x="930" y="1250" />
+              <mxPoint x="1240" y="1250" />
+              <mxPoint x="1240" y="1031" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--12" edge="1" parent="1" source="c147" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;dashed=1;strokeColor=#7030A0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#7030A0;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=10;" target="FactorySimulator">
+          <mxGeometry relative="1" x="0.058" as="geometry">
+            <Array as="points">
+              <mxPoint x="60" y="1320" />
+              <mxPoint x="20" y="1320" />
+              <mxPoint x="20" y="720" />
+              <mxPoint x="520" y="720" />
+              <mxPoint x="520" y="521.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--13" connectable="0" parent="bQfQO_waE5Ex-HFAItp--12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=10;fontColor=#7030A0;labelBackgroundColor=#FFFFFF;" value="«create»" vertex="1">
+          <mxGeometry relative="1" x="-0.7947" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--14" edge="1" parent="1" source="Main" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.188;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.016;entryY=0.992;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;strokeColor=#7030A0;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#7030A0;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=10;" target="c112">
+          <mxGeometry relative="1" x="0.0008" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="1314.9" />
+              <mxPoint x="450" y="1220" />
+              <mxPoint x="1210" y="1220" />
+              <mxPoint x="1210" y="720" />
+              <mxPoint x="1426.3" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--15" connectable="0" parent="bQfQO_waE5Ex-HFAItp--14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=10;fontColor=#7030A0;labelBackgroundColor=#FFFFFF;" value="«create»" vertex="1">
+          <mxGeometry relative="1" x="-0.7468" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--17" edge="1" parent="1" source="Verification" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5882;exitY=0;exitDx=0;exitDy=0;entryX=0.999;entryY=0.936;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;strokeColor=#B85450;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#B85450;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=10;" target="c106">
+          <mxGeometry relative="1" x="-0.0007" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="646.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bQfQO_waE5Ex-HFAItp--18" connectable="0" parent="bQfQO_waE5Ex-HFAItp--17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;fontSize=10;fontColor=light-dark(#FF6666,#D69FFF);labelBackgroundColor=#FFFFFF;" value="&lt;span style=&quot;color: rgb(184, 84, 80);&quot;&gt;«create»&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.8921" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_ex_line" parent="Experiments" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="470" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="x_ex_methods" parent="Experiments" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="&lt;u&gt;+ main(args: String[]): void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ experimentBase(): ModelConfig&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ baseAnalysis(tMods: double[], runs: int, file: Path): void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ tracedRuns(cfg: ModelConfig, runs: int): List&amp;lt;List&amp;lt;double[]&amp;gt;&amp;gt;&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ transientStudy(cfg: ModelConfig, file: Path): double&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ runsNumber(cfg: ModelConfig, file: Path): int&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ factorialExperiment(runsFile: Path, summaryFile: Path): void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ proposals(): ModelConfig[]&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ proposalAnalysis(file: Path): void&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ machinesCsv(cfg: ModelConfig): String&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ machinesOf(cfg: ModelConfig): String&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ header(): String&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ row(r: SimulationResult, run: int): String&lt;/u&gt;&lt;br&gt;&lt;u&gt;~ num(v: double): String&lt;/u&gt;" vertex="1">
+          <mxGeometry height="220" width="470" y="316" as="geometry" />
+        </mxCell>
+        <mxCell id="Series" parent="1" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=11;" value="«record»&lt;br&gt;&lt;b&gt;QueueCapacityStudy.Series&lt;/b&gt;" vertex="1">
+          <mxGeometry height="90" width="300" x="550" y="1530" as="geometry" />
+        </mxCell>
+        <mxCell id="x_series_f" parent="Series" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;" value="- queuePlaces: int&lt;br&gt;- attempts: int&lt;br&gt;- results: List&amp;lt;SimulationResult&amp;gt;" vertex="1">
+          <mxGeometry height="50" width="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="x_e1" edge="1" parent="1" source="Verification" target="QueueCapacityStudy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#B85450;fontColor=#B85450;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0;exitY=0.3886;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="«use»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_e2" edge="1" parent="1" source="QueueCapacityStudy" target="Series" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#B85450;fontColor=#B85450;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" value="«create»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_e3" edge="1" parent="1" source="Experiments" target="QueueCapacityStudy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#B85450;fontColor=#B85450;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0;exitY=0.6586;exitDx=0;exitDy=0;entryX=0.878;entryY=1;entryDx=0;entryDy=0;" value="«use»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="910" y="1650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_e4" edge="1" parent="1" source="Experiments" target="FactorySimulator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#B85450;fontColor=#B85450;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.7234;exitY=0;exitDx=0;exitDy=0;entryX=0.8719;entryY=1;entryDx=0;entryDy=0;" value="«create»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1960" y="700" />
+              <mxPoint x="880" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_e5" edge="1" parent="1" source="Experiments" target="StatisticsCollector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#B85450;fontColor=#B85450;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.9149;exitY=0;exitDx=0;exitDy=0;entryX=0.8353;entryY=1;entryDx=0;entryDy=0;" value="«create»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2050" y="690" />
+              <mxPoint x="1700" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="x_e6" edge="1" parent="1" source="Experiments" target="FactoryNetBuilder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#B85450;fontColor=#B85450;endArrow=open;endFill=0;endSize=10;dashed=1;exitX=0.5532;exitY=0;exitDx=0;exitDy=0;entryX=0.5011;entryY=1;entryDx=0;entryDy=0;" value="«use»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1880" y="1237" />
+              <mxPoint x="290" y="1237" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
