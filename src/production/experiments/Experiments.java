@@ -97,7 +97,7 @@ public class Experiments {
         String[] names = {"W", "T", "U1", "U2", "U3", "U4", "U5"};
         int points = traces.get(0).size();
         double tTransient = 0;
-        System.out.println("    Відгук   ε            T за (3.1), год   розкид y_i(T_max)");
+        System.out.println("    Відгук   ε            T за (4.2), год   розкид y_i(T_max)");
         for (int col = 1; col <= names.length; col++) {
             double tCol = Double.NaN;
             double lastRange = 0, lastEps = 0;
